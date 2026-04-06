@@ -1,49 +1,57 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Scanner;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
 
-// Bogie class
-class Bogie {
-    String name;
-    int capacity;
+/**
+ * Train Consist Management App
+ * Use Case 11: Validate Train ID & Cargo Code (Regex)
+ *
+ * @author Abhi
+ * @version 11.0
+ */
 
-    public Bogie(String name, int capacity) {
-        this.name = name;
-        this.capacity = capacity;
-    }
-
-    @Override
-    public String toString() {
-        return name + " -> " + capacity + " seats";
-    }
-}
-
-public class TrainConsistAppUC10 {
+public class UseCase11TrainValidation {
 
     public static void main(String[] args) {
 
-        System.out.println("=======================================");
-        System.out.println("  === Train Consist Management App === ");
-        System.out.println("=======================================\n");
+        Scanner scanner = new Scanner(System.in);
 
-        // Create list of bogies
-        List<Bogie> bogies = new ArrayList<>();
+        // Input from user
+        System.out.print("Enter Train ID: ");
+        String trainId = scanner.nextLine();
 
-        bogies.add(new Bogie("Sleeper", 72));
-        bogies.add(new Bogie("AC Chair", 56));
-        bogies.add(new Bogie("First Class", 24));
+        System.out.print("Enter Cargo Code: ");
+        String cargoCode = scanner.nextLine();
 
-        // Calculate total seating capacity using Stream + reduce
-        int totalSeats = bogies.stream()
-                .map(b -> b.capacity)          // extract capacity
-                .reduce(0, Integer::sum);      // sum all values
+        // Regex Patterns
+        String trainPattern = "TRN-\\d{4}";
+        String cargoPattern = "PET-[A-Z]{2}";
 
-        // Display total seats
-        System.out.println("Total Seating Capacity of Train: " + totalSeats);
+        // Compile Patterns
+        Pattern trainRegex = Pattern.compile(trainPattern);
+        Pattern cargoRegex = Pattern.compile(cargoPattern);
 
-        // Show original list unchanged
-        System.out.println("\nOriginal Bogie List:");
-        for (Bogie b : bogies) {
-            System.out.println(b);
+        // Create Matchers
+        Matcher trainMatcher = trainRegex.matcher(trainId);
+        Matcher cargoMatcher = cargoRegex.matcher(cargoCode);
+
+        // Validate
+        boolean isTrainValid = trainMatcher.matches();
+        boolean isCargoValid = cargoMatcher.matches();
+
+        // Output Results
+        if (isTrainValid) {
+            System.out.println("Train ID is VALID");
+        } else {
+            System.out.println("Train ID is INVALID");
         }
+
+        if (isCargoValid) {
+            System.out.println("Cargo Code is VALID");
+        } else {
+            System.out.println("Cargo Code is INVALID");
+        }
+
+        scanner.close();
     }
 }
