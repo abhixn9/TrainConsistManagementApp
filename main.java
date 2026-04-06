@@ -1,50 +1,77 @@
 import java.util.*;
-import java.util.stream.*;
+import java.util.stream.Collectors;
 
-class GoodsBogie {
-    private String type;   // Cylindrical, Open, Box
-    private String cargo;  // Petroleum, Coal, Grain, etc.
+/**
+ * Train Consist Management App
+ * Use Case 13: Performance Comparison (Loops vs Streams)
+ *
+ * @author Abhi
+ * @version 13.0
+ */
 
-    public GoodsBogie(String type, String cargo) {
-        this.type = type;
-        this.cargo = cargo;
-    }
+class Bogie {
+    String name;
+    int capacity;
 
-    public String getType() {
-        return type;
-    }
-
-    public String getCargo() {
-        return cargo;
+    Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
     }
 
     @Override
     public String toString() {
-        return "Bogie Type: " + type + ", Cargo: " + cargo;
+        return name + " (" + capacity + ")";
     }
 }
 
-public class TrainSafetyCheckApp {
+public class UseCase13PerformanceComparison {
 
     public static void main(String[] args) {
 
-        // Step 1: Create list of goods bogies
-        List<GoodsBogie> bogies = Arrays.asList(
-                new GoodsBogie("Cylindrical", "Petroleum"),
-                new GoodsBogie("Open", "Coal"),
-                new GoodsBogie("Box", "Grain"),
-                new GoodsBogie("Cylindrical", "Petroleum")  // valid
-        );
+        // Create large dataset
+        List<Bogie> bogies = new ArrayList<>();
 
-        // Step 2: Apply safety validation using stream
-        boolean isSafe = bogies.stream()
-                .allMatch(b ->
-                        !b.getType().equalsIgnoreCase("Cylindrical")
-                                || b.getCargo().equalsIgnoreCase("Petroleum")
-                );
+        for (int i = 0; i < 100000; i++) {
+            bogies.add(new Bogie("Sleeper", 72));
+            bogies.add(new Bogie("AC Chair", 56));
+            bogies.add(new Bogie("First Class", 40));
+        }
 
-        // Step 3: Display result
-        System.out.println("Train Safety Compliance Status: "
-                + (isSafe ? "SAFE ✅" : "UNSAFE ❌"));
+        // ---------------- LOOP BASED FILTER ----------------
+        long loopStart = System.nanoTime();
+
+        List<Bogie> loopResult = new ArrayList<>();
+        for (Bogie b : bogies) {
+            if (b.capacity > 60) {
+                loopResult.add(b);
+            }
+        }
+
+        long loopEnd = System.nanoTime();
+        long loopTime = loopEnd - loopStart;
+
+        // ---------------- STREAM BASED FILTER ----------------
+        long streamStart = System.nanoTime();
+
+        List<Bogie> streamResult = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
+
+        long streamEnd = System.nanoTime();
+        long streamTime = streamEnd - streamStart;
+
+        // ---------------- OUTPUT ----------------
+        System.out.println("Loop Result Size: " + loopResult.size());
+        System.out.println("Stream Result Size: " + streamResult.size());
+
+        System.out.println("\nLoop Execution Time (ns): " + loopTime);
+        System.out.println("Stream Execution Time (ns): " + streamTime);
+
+        // Verify correctness
+        if (loopResult.size() == streamResult.size()) {
+            System.out.println("\n✔ Both methods produce SAME results");
+        } else {
+            System.out.println("\n❌ Results differ!");
+        }
     }
 }
