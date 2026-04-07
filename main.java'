@@ -1,0 +1,65 @@
+public class TrainConsistApp {
+
+    // Custom Runtime Exception
+    static class CargoSafetyException extends RuntimeException {
+        public CargoSafetyException(String message) {
+            super(message);
+        }
+    }
+
+    // GoodsBogie Class
+    static class GoodsBogie {
+        private String shape;      // Rectangular or Cylindrical
+        private String cargoType;  // Assigned cargo
+
+        public GoodsBogie(String shape) {
+            this.shape = shape;
+        }
+
+        public void assignCargo(String cargo) {
+            try {
+                // Validate unsafe condition
+                if (shape.equalsIgnoreCase("Rectangular") &&
+                    cargo.equalsIgnoreCase("Petroleum")) {
+                    throw new CargoSafetyException(
+                        "Unsafe Assignment: Petroleum cannot be loaded in Rectangular Bogie!"
+                    );
+                }
+
+                // Safe assignment
+                this.cargoType = cargo;
+                System.out.println("Cargo '" + cargo + "' assigned to " + shape + " bogie.");
+
+            } catch (CargoSafetyException e) {
+                // Handle exception gracefully
+                System.out.println("Error: " + e.getMessage());
+
+            } finally {
+                // Always executes
+                System.out.println("Cargo assignment attempt completed for " + shape + " bogie.\n");
+            }
+        }
+
+        public String getCargoType() {
+            return cargoType;
+        }
+    }
+
+    // Main Method
+    public static void main(String[] args) {
+
+        GoodsBogie bogie1 = new GoodsBogie("Cylindrical");
+        GoodsBogie bogie2 = new GoodsBogie("Rectangular");
+
+        // Safe assignment
+        bogie1.assignCargo("Petroleum");
+
+        // Unsafe assignment (handled)
+        bogie2.assignCargo("Petroleum");
+
+        // Program continues
+        bogie2.assignCargo("Coal");
+
+        System.out.println("Application continues running safely...");
+    }
+}
