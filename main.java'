@@ -1,53 +1,53 @@
-import java.util.Arrays;
-
 public class TrainConsistApp {
 
-    // Binary Search Method
-    public static boolean binarySearch(String[] bogieIds, String searchKey) {
+    // Method to perform search with validation
+    public static boolean searchBogie(String[] bogieIds, String searchKey) {
 
-        int low = 0;
-        int high = bogieIds.length - 1;
+        // Defensive check (Fail-Fast)
+        if (bogieIds == null || bogieIds.length == 0) {
+            throw new IllegalStateException("Cannot perform search: No bogies available in the train.");
+        }
 
-        while (low <= high) {
-
-            // Calculate mid index
-            int mid = (low + high) / 2;
-
-            // Compare using compareTo()
-            int result = bogieIds[mid].compareTo(searchKey);
-
-            if (result == 0) {
-                return true; // Found
-            } else if (result < 0) {
-                low = mid + 1; // Search right half
-            } else {
-                high = mid - 1; // Search left half
+        // Linear Search logic (can also use binary search)
+        for (String id : bogieIds) {
+            if (id.equals(searchKey)) {
+                return true;
             }
         }
 
-        return false; // Not found
+        return false;
     }
 
     public static void main(String[] args) {
 
-        // Sorted bogie IDs (required for binary search)
-        String[] bogieIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
+        // Example 1: Empty train (will trigger exception)
+        String[] emptyBogieList = {};
 
-        // Ensure sorted (safety step)
-        Arrays.sort(bogieIds);
+        try {
+            System.out.println("Searching in empty train...");
+            searchBogie(emptyBogieList, "BG101");
 
-        String searchKey = "BG309"; // Example input
-
-        // Perform Binary Search
-        boolean found = binarySearch(bogieIds, searchKey);
-
-        // Display result
-        if (found) {
-            System.out.println("Bogie ID " + searchKey + " FOUND using Binary Search.");
-        } else {
-            System.out.println("Bogie ID " + searchKey + " NOT FOUND.");
+        } catch (IllegalStateException e) {
+            System.out.println("Error: " + e.getMessage());
         }
 
-        System.out.println("Program continues after search...");
+        // Example 2: Valid search after failure (program continues)
+        String[] bogieIds = {"BG101", "BG205", "BG309"};
+
+        try {
+            System.out.println("\nSearching in non-empty train...");
+            boolean found = searchBogie(bogieIds, "BG205");
+
+            if (found) {
+                System.out.println("Bogie FOUND.");
+            } else {
+                System.out.println("Bogie NOT FOUND.");
+            }
+
+        } catch (IllegalStateException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        System.out.println("\nProgram continues safely...");
     }
 }
