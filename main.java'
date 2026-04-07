@@ -1,65 +1,50 @@
 public class TrainConsistApp {
 
-    // Custom Runtime Exception
-    static class CargoSafetyException extends RuntimeException {
-        public CargoSafetyException(String message) {
-            super(message);
-        }
-    }
+    // Method to perform Bubble Sort
+    public static void bubbleSort(int[] capacities) {
+        int n = capacities.length;
 
-    // GoodsBogie Class
-    static class GoodsBogie {
-        private String shape;      // Rectangular or Cylindrical
-        private String cargoType;  // Assigned cargo
+        // Outer loop for passes
+        for (int i = 0; i < n - 1; i++) {
 
-        public GoodsBogie(String shape) {
-            this.shape = shape;
-        }
+            // Inner loop for comparisons
+            for (int j = 0; j < n - i - 1; j++) {
 
-        public void assignCargo(String cargo) {
-            try {
-                // Validate unsafe condition
-                if (shape.equalsIgnoreCase("Rectangular") &&
-                    cargo.equalsIgnoreCase("Petroleum")) {
-                    throw new CargoSafetyException(
-                        "Unsafe Assignment: Petroleum cannot be loaded in Rectangular Bogie!"
-                    );
+                // Compare adjacent elements
+                if (capacities[j] > capacities[j + 1]) {
+
+                    // Swap logic
+                    int temp = capacities[j];
+                    capacities[j] = capacities[j + 1];
+                    capacities[j + 1] = temp;
                 }
-
-                // Safe assignment
-                this.cargoType = cargo;
-                System.out.println("Cargo '" + cargo + "' assigned to " + shape + " bogie.");
-
-            } catch (CargoSafetyException e) {
-                // Handle exception gracefully
-                System.out.println("Error: " + e.getMessage());
-
-            } finally {
-                // Always executes
-                System.out.println("Cargo assignment attempt completed for " + shape + " bogie.\n");
             }
         }
-
-        public String getCargoType() {
-            return cargoType;
-        }
     }
 
-    // Main Method
+    // Method to print array
+    public static void printArray(int[] arr) {
+        for (int value : arr) {
+            System.out.print(value + " ");
+        }
+        System.out.println();
+    }
+
+    // Main method
     public static void main(String[] args) {
 
-        GoodsBogie bogie1 = new GoodsBogie("Cylindrical");
-        GoodsBogie bogie2 = new GoodsBogie("Rectangular");
+        // Example passenger bogie capacities
+        int[] capacities = {72, 56, 24, 70, 60};
 
-        // Safe assignment
-        bogie1.assignCargo("Petroleum");
+        System.out.println("Before Sorting:");
+        printArray(capacities);
 
-        // Unsafe assignment (handled)
-        bogie2.assignCargo("Petroleum");
+        // Perform Bubble Sort
+        bubbleSort(capacities);
 
-        // Program continues
-        bogie2.assignCargo("Coal");
+        System.out.println("After Sorting:");
+        printArray(capacities);
 
-        System.out.println("Application continues running safely...");
+        System.out.println("Program continues after sorting...");
     }
 }
