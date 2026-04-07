@@ -1,29 +1,37 @@
-import java.util.Arrays;
-
 public class TrainConsistApp {
+
+    // Linear Search Method
+    public static boolean linearSearch(String[] bogieIds, String searchKey) {
+
+        // Traverse array sequentially
+        for (int i = 0; i < bogieIds.length; i++) {
+
+            // Compare using equals()
+            if (bogieIds[i].equals(searchKey)) {
+                return true; // Match found → early termination
+            }
+        }
+
+        return false; // No match found
+    }
 
     public static void main(String[] args) {
 
-        // Array of bogie type names
-        String[] bogieNames = {
-            "Sleeper",
-            "AC Chair",
-            "First Class",
-            "General",
-            "Luxury"
-        };
+        // Array of bogie IDs (unsorted)
+        String[] bogieIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
 
-        // Before sorting
-        System.out.println("Before Sorting:");
-        System.out.println(Arrays.toString(bogieNames));
+        String searchKey = "BG309"; // Example search input
 
-        // Using built-in sorting method
-        Arrays.sort(bogieNames);
+        // Perform search
+        boolean found = linearSearch(bogieIds, searchKey);
 
-        // After sorting
-        System.out.println("After Sorting:");
-        System.out.println(Arrays.toString(bogieNames));
+        // Display result
+        if (found) {
+            System.out.println("Bogie ID " + searchKey + " FOUND in the consist.");
+        } else {
+            System.out.println("Bogie ID " + searchKey + " NOT FOUND in the consist.");
+        }
 
-        System.out.println("Program continues after sorting...");
+        System.out.println("Program continues after search...");
     }
 }
