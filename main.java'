@@ -1,35 +1,51 @@
+import java.util.Arrays;
+
 public class TrainConsistApp {
 
-    // Linear Search Method
-    public static boolean linearSearch(String[] bogieIds, String searchKey) {
+    // Binary Search Method
+    public static boolean binarySearch(String[] bogieIds, String searchKey) {
 
-        // Traverse array sequentially
-        for (int i = 0; i < bogieIds.length; i++) {
+        int low = 0;
+        int high = bogieIds.length - 1;
 
-            // Compare using equals()
-            if (bogieIds[i].equals(searchKey)) {
-                return true; // Match found → early termination
+        while (low <= high) {
+
+            // Calculate mid index
+            int mid = (low + high) / 2;
+
+            // Compare using compareTo()
+            int result = bogieIds[mid].compareTo(searchKey);
+
+            if (result == 0) {
+                return true; // Found
+            } else if (result < 0) {
+                low = mid + 1; // Search right half
+            } else {
+                high = mid - 1; // Search left half
             }
         }
 
-        return false; // No match found
+        return false; // Not found
     }
 
     public static void main(String[] args) {
 
-        // Array of bogie IDs (unsorted)
+        // Sorted bogie IDs (required for binary search)
         String[] bogieIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
 
-        String searchKey = "BG309"; // Example search input
+        // Ensure sorted (safety step)
+        Arrays.sort(bogieIds);
 
-        // Perform search
-        boolean found = linearSearch(bogieIds, searchKey);
+        String searchKey = "BG309"; // Example input
+
+        // Perform Binary Search
+        boolean found = binarySearch(bogieIds, searchKey);
 
         // Display result
         if (found) {
-            System.out.println("Bogie ID " + searchKey + " FOUND in the consist.");
+            System.out.println("Bogie ID " + searchKey + " FOUND using Binary Search.");
         } else {
-            System.out.println("Bogie ID " + searchKey + " NOT FOUND in the consist.");
+            System.out.println("Bogie ID " + searchKey + " NOT FOUND.");
         }
 
         System.out.println("Program continues after search...");
